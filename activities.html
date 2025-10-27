@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأنشطة والإبداعات | مدرسة الشهيد اللواء أحمد زكي لطيف</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن المدرسة</a>
+      <a href="activities.html">الأنشطة</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="data.html">بيانات الموقع</a>
+    </nav>
+  </header>
+  
+  <main class="container activities-page">
+    <h2>أعمال وإبداعات طالبات المدرسة</h2>
+    
+    <div class="activity-group">
+      <h3>إبداعات اللوحات الفنية </h3>
+      <div class="activities-gallery">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ل1.jpg" alt="لوحة فنية 1" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\لوحه.jpg" alt="لوحة فنية 2" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\لوحه1.jpg" alt="لوحة فنية 3" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\لوح.jpg" alt="لوحة فنية 4" onclick="openModal(this.src)">
+      </div>
+    </div>
+    
+    <div class="activity-group">
+      <h3>إبداعات الأعمال اليدوية  </h3>
+      <div class="activities-gallery">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ش د 1.jpg" alt="عمل يدوي 1" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ش د 2.jpg" alt="عمل يدوي 2" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ج 1.jpg" alt="عمل يدوي 3" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ج 2.jpg" alt="عمل يدوي 4" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ج 3.jpg" alt="عمل يدوي 5" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ج 4.jpg" alt="عمل يدوي 6" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\ش ابيض.jpg" alt="عمل يدوي 7" onclick="openModal(this.src)">
+        <img src="c:\Users\mostafa\Desktop\project.ola\images\فانوس.jpg" alt="عمل يدوي 8" onclick="openModal(this.src)">
+
+
+      </div>
+    </div>
+    
+  </main>
+  
+  <footer>
+    <p>جميع الحقوق محفوظة © مدرسة الشهيد اللواء أحمد زكي لطيف سالم</p>
+  </footer>
+
+  <div id="myModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+    <img class="modal-content" id="img01">
+  </div>
+  
+  <script>
+    // الحصول على عناصر المودال
+    var modal = document.getElementById("myModal");
+    var modalImg = document.getElementById("img01");
+// دالة الفتح
+    function openModal(imageSrc) {
+      // 💡 التعديل: إضافة !important في كود JavaScript لضمان الإظهار
+      modal.style.setProperty('display', 'flex', 'important'); 
+      
+      modalImg.src = imageSrc;
+      
+      // منع التمرير على الصفحة الرئيسية عند الفتح
+      document.body.style.overflow = "hidden"; 
+    }
+
+    // دالة الإغلاق (لا تحتاج لتعديل)
+    function closeModal() {
+      modal.style.display = "none";
+      
+      // استعادة التمرير
+      document.body.style.overflow = "auto";
+    }
+  </script>
+
+</body>

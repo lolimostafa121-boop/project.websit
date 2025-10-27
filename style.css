@@ -1,0 +1,313 @@
+/*
+** ملف التنسيق الموحد للموقع
+** الألوان الأساسية: الأزرق (#004aad, #09427a) والأبيض (#ffffff)
+** الاتجاه: من اليمين إلى اليسار (RTL)
+*/
+
+/* =================================
+   1. الإعداد العام والخطوط
+   ================================= */
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    color: #094683;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    flex-grow: 1; 
+}
+
+/* =================================
+   2. الهيدر والقائمة
+   ================================= */
+header {
+    background-color: #09427a;
+    padding: 20px 0;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 80px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+/* =================================
+   3. الصفحة الرئيسية (Hero Section)
+   ================================= */
+.hero-section {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 200px 20px;
+    overflow: hidden;
+}
+
+/* خلفية الصفحة الرئيسية */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("images/backgrund.jpeg"); /* تأكدي أن الصورة في نفس المجلد */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+/* الصندوق الزجاجي */
+.glass-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.glass-box h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.glass-box p {
+    font-size: 30px;
+    line-height: 1.8;
+    color: #000000;
+}
+
+/* تأثير دخول ناعم للنص */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 2s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   4. صفحات أخرى (عن المدرسة - الأنشطة - البيانات - تواصل معنا)
+   ================================= */
+.about-page h2, 
+.activities-page h2, 
+.contact-page h2,
+.data-page h2 {
+    text-align: center;
+    color: #004aad;
+    margin-bottom: 30px;
+    font-size: 30px; 
+}
+
+/* عن المدرسة */
+.about-page {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.school-info h3 {
+    color: #09427a;
+    border-bottom: 3px solid #00aaff;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-top: 40px;
+    font-size: 27px;
+}
+
+.school-info table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 27px;
+    text-align: right;
+    border: 1px solid #ddd;
+}
+
+.school-info th, .school-info td {
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+}
+
+.school-info th {
+    background-color: #e6f3ff;
+    color: #004aad;
+    font-weight: bold;
+    width: 30%;
+}
+
+.school-info tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* صفحة البيانات */
+.data-page {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 50px;
+}
+
+.data-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    text-align: right;
+}
+
+.data-info {
+    flex: 1;
+    line-height: 2.2;
+    font-size: 1.2em;
+}
+
+.data-info strong {
+    color: #0b4085;
+    font-weight: bold;
+}
+
+.data-page img {
+    flex-shrink: 0;
+    width: 50%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* صفحة الأنشطة */
+.activities-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.activities-gallery img {
+    width: 500px;
+    height: 450px; 
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0; 
+    transform: translateX(-100px) scale(0.95); 
+    animation: slideInFromLeft 0.8s ease forwards;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+    cursor: pointer;
+}
+
+@keyframes slideInFromLeft {
+    0% {opacity: 0; transform: translateX(-100px) scale(0.95);}
+    100% {opacity: 1; transform: translateX(0) scale(1);}
+}
+
+.activities-gallery img:hover {
+    transform: scale(1.02) rotate(0.5deg);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.1);
+}
+
+/* تواصل معنا */
+.contact-page {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 50px;
+}
+
+.contact-box {
+    background-color: #e6f3ff;
+    border: 3px solid #004aad;
+    border-radius: 15px;
+    padding: 40px;
+    width: 70%;
+    margin: 0 auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.contact-box label {
+    font-weight: bold;
+    color: #003366;
+    display: block;
+    margin-top: 15px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px 0;
+    border: 1px solid #004aad;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.contact-box button {
+    background-color: #004aad;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: block;
+    margin: 20px auto 0 auto;
+    transition: background-color 0.3s;
+}
+
+.contact-box button:hover {
+    background-color: #0066cc;
+}
+
+/* =================================
+   5. الفوتر
+   ================================= */
+footer {
+    background-color: #09427a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+    font-size: 16px;
+}
